@@ -1,53 +1,40 @@
-package com.example.laptrinhweb.demo;
+package com.example.laptrinhweb.demo; // Sửa lại dòng này
 
-import java.io.*;
-
+import java.io.IOException;
 import jakarta.servlet.ServletException;
-import jakarta.servlet.http.*;
-import jakarta.servlet.annotation.*;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
+// Xóa dòng import murach.business.User;
 
-public class EmailListServlet extends HttpServlet  {
-
+@WebServlet("/emailList")
+public class EmailListServlet extends HttpServlet {
     @Override
-    protected void doPost(HttpServletRequest request,
-                          HttpServletResponse response)
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        String url = "/index.html";
+        request.setCharacterEncoding("UTF-8");
 
-        // get current action
-        String action = request.getParameter("action");
-        if (action == null) {
-            action = "join";  // default action
-        }
-        // perform action and set URL to appropriate page
-        if (action.equals("join")) {
-            url = "/index.html";    // the "join" page
-        }
-        else if (action.equals("add")) {
-            // get parameters from the request
-            String firstName = request.getParameter("firstName");
-            String lastName = request.getParameter("lastName");
-            String email = request.getParameter("email");
+        String firstName = request.getParameter("firstName");
+        String lastName = request.getParameter("lastName");
+        String email = request.getParameter("email");
+        String dob = request.getParameter("dob");
+        String hearAbout = request.getParameter("hearAbout");
+        String[] announcements = request.getParameterValues("announcements");
+        String contactBy = request.getParameter("contactBy");
 
-            // store data in User object and save User object in db
-            User user = new User(firstName, lastName, email);
-          //  UserDB.insert(user);
+        // Gọi trực tiếp class User vì nó cùng nằm trong package com.example.laptrinhweb.demo
+        User user = new User(firstName, lastName, email, dob, hearAbout, announcements, contactBy);
+        request.setAttribute("user", user);
 
-            // set User object in request object and set URL
-            request.setAttribute("user", user);
-            url = "/thanks.jsp";   // the "thanks" page
-        }
-
-        // forward request and response objects to specified URL
-        getServletContext()
-                .getRequestDispatcher(url)
-                .forward(request, response);
+        String url = "/thanks.jsp";
+        getServletContext().getRequestDispatcher(url).forward(request, response);
     }
+
     @Override
-    protected void doGet(HttpServletRequest request,
-                         HttpServletResponse response)
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         doPost(request, response);
     }

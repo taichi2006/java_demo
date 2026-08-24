@@ -117,9 +117,8 @@
         </div>
 
         <br>
-        <form action="index.jsp" method="GET">
-            <button type="submit" class="submit-btn">Return to Survey</button>
-        </form>
+        <!-- Đã thay đổi phần này: Dùng Javascript chuyển hướng trang thay vì dùng form -->
+        <button type="button" class="submit-btn" onclick="window.location.href='/';">Return to Survey</button>
     </main>
 </body>
 </html>
